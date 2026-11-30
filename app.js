@@ -12,8 +12,19 @@
   document.querySelectorAll("[data-icon]").forEach(el => {
     el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (icons[el.dataset.icon] || "") + '</svg>';
   });
-  const labels = {registration:"지메일 등록하기",materials:"자료실 열기",googleBlog:"블로그 바로가기",naverBlog:"블로그 바로가기",youtube:"강의 보러 가기"};
+  const labels = {registration:"지메일 등록하기",materials:"자료실 열기",reeltoon:"릴스툰 보러 가기",googleBlog:"블로그 바로가기",naverBlog:"블로그 바로가기",youtube:"강의 보러 가기"};
   const links = window.CLASS_CONFIG?.links || {};
+  document.querySelectorAll("[data-config-link]").forEach(link => {
+    const value = links[link.dataset.configLink];
+    if (typeof value !== "string" || !value.trim()) return;
+    let url;
+    try { url = new URL(value); } catch { return; }
+    if (url.protocol !== "https:" || url.username || url.password) return;
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", link.textContent.trim() + " (새 탭)");
+  });
   document.querySelectorAll("[data-service]").forEach(card => {
     const key = card.dataset.service;
     const value = links[key];
