@@ -8,15 +8,15 @@
 <title>미소년 CLASS | 디지털 배움터</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css?v=redesign1">
-<script src="./config.js?v=3" defer></script>
-<script src="./app.js?v=redesign1" defer></script>
+<script src="./config.js?v=redesign2" defer></script>
+<script src="./app.js?v=redesign2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#classroom">수업 메뉴로 바로가기</a>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="미소년 CLASS 홈"><span class="brand-mark" aria-hidden="true">m<span>.</span></span><span>미소년 <b>CLASS</b></span></a>
-    <nav class="header-nav" aria-label="주요 메뉴"><a href="#classroom">배움의 공간</a><a href="./gallery.html">작품 게시판</a><a href="#help">이용 안내</a></nav>
+    <nav class="header-nav" aria-label="주요 메뉴"><a href="#classroom">배움의 공간</a><a href="#reeltoon" data-config-link="reeltoon">릴스툰 <span aria-hidden="true">↗</span></a><a href="#help">이용 안내</a></nav>
     <a class="header-cta" href="#classroom">수업 메뉴 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -56,10 +56,10 @@
         <div class="file-stack" aria-hidden="true"><span class="file-sheet sheet-back"></span><span class="file-sheet sheet-front"><span class="sheet-lines"></span><b>배움의<br>기록.</b><span class="sheet-caption">미소년 CLASS</span></span><span class="file-tag">PDF · PPT · 실습 자료</span></div>
         <div class="card-bottom"><span class="detail">자료 확인 및 다운로드</span><button class="action" type="button" disabled>준비 중</button></div>
       </article>
-      <article class="card gallery-card">
-        <div class="card-top"><span class="icon" data-icon="gallery" aria-hidden="true"></span><span class="category">함께 나누는 배움</span><span class="card-number" aria-hidden="true">02</span></div>
-        <h3>우리 반 작품 게시판</h3><p>별명으로 작품을 올리고<br> 함께 감상해요.</p>
-        <div class="card-bottom"><a class="action link" href="./gallery.html">작품 게시판 열기 <span aria-hidden="true">↗</span></a></div>
+      <article id="reeltoon" class="card gallery-card" data-service="reeltoon">
+        <div class="card-top"><span class="icon" data-icon="gallery" aria-hidden="true"></span><span class="category">미소년의 이야기</span><span class="card-number" aria-hidden="true">02</span></div>
+        <h3>릴스툰</h3><p>어쩌다 보니, 다시 시작<br> 인스타그램에서 릴스툰을 만나보세요.</p>
+        <div class="card-bottom"><button class="action" type="button" disabled>준비 중</button></div>
       </article>
       <article class="card" data-service="youtube">
         <div class="card-top"><span class="icon" data-icon="play" aria-hidden="true"></span><span class="category">영상으로 다시 한 번</span><span class="card-number" aria-hidden="true">03</span></div>
@@ -87,12 +87,12 @@
   <section id="help" class="help-section container" aria-labelledby="help-title">
     <div class="help-heading"><p class="eyebrow">QUICK GUIDE</p><h2 id="help-title">편하게 이용하세요</h2><p>처음 방문하셨다면<br> 이용 안내를 확인해 주세요.</p></div>
     <div class="help-items">
-      <details><summary>메뉴를 누르면 어디로 연결되나요?<span class="summary-plus" aria-hidden="true"></span></summary><p>수업 자료실, 블로그, 유튜브와 지메일 등록 메뉴는 <strong>새 탭</strong>에서 열립니다. 원래 탭으로 돌아오면 다른 메뉴도 이용할 수 있어요. 작품 게시판은 이 홈페이지 안에서 열립니다.</p></details>
+      <details><summary>메뉴를 누르면 어디로 연결되나요?<span class="summary-plus" aria-hidden="true"></span></summary><p>수업 자료실, 릴스툰, 블로그, 유튜브와 지메일 등록 메뉴는 <strong>새 탭</strong>에서 열립니다. 원래 탭으로 돌아오면 다른 메뉴도 이용할 수 있어요. 릴스툰은 미소년의 인스타그램 릴스 탭으로 연결됩니다.</p></details>
       <details><summary>‘준비 중’ 메뉴는 어떻게 이용하나요?<span class="summary-plus" aria-hidden="true"></span></summary><p>‘준비 중’ 메뉴는 연결을 준비하고 있습니다. 이용이 어려우면 수업 시간에 강사에게 말씀해 주세요.</p></details>
-      <details><summary>개인정보는 어떻게 주의하면 되나요?<span class="summary-plus" aria-hidden="true"></span></summary><p>작품 게시판에는 올린 별명과 작품이 저장됩니다. 개인정보는 올리지 마세요. 지메일 등록 시 연결된 구글 폼의 개인정보 안내를 확인해 주세요.</p></details>
+      <details><summary>지메일 등록 전에 무엇을 확인하나요?<span class="summary-plus" aria-hidden="true"></span></summary><p>지메일 등록 시 연결된 구글 폼의 개인정보 안내를 확인해 주세요.</p></details>
     </div>
   </section>
-  <aside class="privacy-note container"><span data-icon="shield" aria-hidden="true"></span><p>작품 게시판에는 개인정보를 올리지 마세요. 지메일 등록 전 구글 폼의 개인정보 안내를 확인해 주세요.</p></aside>
+  <aside class="privacy-note container"><span data-icon="shield" aria-hidden="true"></span><p>지메일 등록 전 구글 폼의 개인정보 안내를 확인해 주세요.</p></aside>
 </main>
 <footer class="site-footer"><div class="container footer-inner"><div><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">m<span>.</span></span><span>미소년 <b>CLASS</b></span></a><p>조금씩 배우고, 일상에서 자유롭게.</p></div><div class="footer-right"><span>AI · 컴퓨터 · 스마트폰</span><a href="#hero-title">맨 위로 <span aria-hidden="true">↑</span></a></div></div></footer>
 </body>
