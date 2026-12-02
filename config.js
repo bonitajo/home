@@ -11,4 +11,3 @@ window.CLASS_CONFIG = {
     youtube: "https://www.youtube.com/@%EC%A1%B0%EC%84%B1%ED%9B%88-s5v"
   }
 };
-

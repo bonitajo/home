@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="670 150 750 650" width="1440" height="900" role="img" aria-label="AI 용어에 어지러워하다 말 한마디를 건네고 답변을 받는 캐릭터"><rect width="1440" height="900" fill="#f6f1e7"/>
+    <g fill="#292522" font-family="Malgun Gothic, sans-serif"><path d="M 64 107 H 1376 M 64 828 H 1376" stroke="#292522" stroke-width="1.2"/>
+    <text x="66" y="73" font-size="29" font-family="Batang, Georgia, serif" font-weight="700">미소년 CLASS</text>
+    <text x="989" y="69" font-size="18" >수업 자료실</text><text x="1144" y="69" font-size="18" >복습하기</text><text x="1281" y="69" font-size="18" >블로그</text>
+    <text x="76" y="286" font-size="67" font-family="Batang, Georgia, serif" font-weight="700">AI에게</text>
+    <text x="76" y="381" font-size="67" font-family="Batang, Georgia, serif" font-weight="700">말 한마디,</text>
+    <path d="M 79 510 Q 179 492 271 506" fill="none" stroke="#f2d26b" stroke-width="13" stroke-linecap="round"/>
+    <text x="76" y="495" font-size="100" font-family="Batang, Georgia, serif" font-weight="700">툭.</text>
+    <text x="79" y="572" font-size="25" >잘 물어보려고 애쓰지 말고,</text><text x="79" y="615" font-size="25" >일단 시작하세요.</text>
+    <rect x="79" y="671" width="225" height="62" rx="12" fill="#292522"/><rect x="324" y="671" width="220" height="62" rx="12" fill="none" stroke="#292522" stroke-width="1.8"/>
+    <text x="191" y="711" font-size="21" text-anchor="middle" fill="#f6f1e7">수업 자료실</text><text x="434" y="711" font-size="21" text-anchor="middle">첫 수업 등록</text>
+    <text x="80" y="778" font-size="19" >영상으로 복습하기 →</text>
+    <ellipse cx="882" cy="771" rx="113" ry="12" fill="#d9c9e8" opacity=".5"/>
+    <g stroke="#292522" stroke-width="3.5" stroke-linejoin="round" fill="none"><path d="M 965 686 Q 1170 680 1362 685 M 986 687 l -2 84 M 1340 686 l 2 84"/>
+    <path d="M 1145 665 l 32 -116 156 1 -37 114 z" fill="#d9c9e8"/><path d="M 1118 668 h 187 l -7 13 h -180 z" fill="#f6f1e7"/></g>
+    <g opacity="1" stroke="#292522" stroke-width="5" stroke-linecap="round"><path d="M 1190 579 h 100 M 1184 598 h 78 M 1179 617 h 87"/></g>
+    <g transform="translate(0 0)" fill="none" stroke="#292522" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 866 636 l -20 103 -22 19 M 895 636 l 17 104 22 14"/><ellipse cx="820" cy="761" rx="19" ry="8" fill="#f6f1e7"/><ellipse cx="935" cy="757" rx="21" ry="8" fill="#f6f1e7"/>
+      <path d="M 866 515 Q 850 575 845 635 Q 876 650 912 634 L 899 516" fill="#d9c9e8"/>
+      <path d="M 852 543 Q 806 567 831 594 l 21 -6"/>
+      <path d="M 902 540 Q 966 588 994 656"/><ellipse cx="997" cy="662" rx="15" ry="8"/>
+      <g transform="translate(878 442) rotate(7)"><path d="M -68 -21 Q -67 -81 -3 -81 Q 65 -82 72 -18 Q 80 49 20 72 Q -44 88 -66 29 Z" fill="#f6f1e7"/>
+      <path d="M -41 -66 q -15 -24 -4 -39 M -18 -77 q -8 -24 4 -37 M 3 -80 q 1 -22 14 -30"/>
+      <path d="M -61 -10 l 52 -5 3 35 -51 5 z M 7 -16 l 50 -4 4 34 -51 6 z M -8 -2 l 15 -2 M -60 -4 l -9 -5"/>
+      <path d="M -30 8 q 7 -12 14 0 M 13 8 q 7 -12 14 0"/><path d="M -15 35 Q 4 66 23 33 Q 4 45 -15 35" fill="#faf6ed"/></g></g>
+    
+    <text x="1070" y="440" font-size="30" text-anchor="middle" font-weight="700">어, 되네?</text>
+    
+    <g opacity="1" fill="#f2d26b" stroke="#292522" stroke-width="2"><path d="M 1363 507 l 7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7 z"/></g>
+    <text x="79" y="868" font-size="16" fill="#766885">AI · 컴퓨터 · 스마트폰</text><text x="1370" y="868" font-size="16" text-anchor="end" fill="#766885">미소년의 디지털 배움터</text>
+    </g></svg>

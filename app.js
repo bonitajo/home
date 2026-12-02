@@ -1,49 +1,24 @@
 (() => {
-  "use strict";
-  const icons = {
-    gallery: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/>',
-    form: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>',
-    folder: '<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7h18"/><path d="M12 10v7m-3-3 3 3 3-3"/>',
-    book: '<path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/>',
-    note: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    play: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3Z"/>',
-    shield: '<path d="m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5Z"/><path d="m8 11 3 3 5-5"/>'
-  };
-  document.querySelectorAll("[data-icon]").forEach(el => {
-    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (icons[el.dataset.icon] || "") + '</svg>';
-  });
-  const labels = {registration:"지메일 등록하기",materials:"자료실 열기",reeltoon:"릴스툰 보러 가기",googleBlog:"블로그 바로가기",naverBlog:"블로그 바로가기",youtube:"강의 보러 가기"};
-  const links = window.CLASS_CONFIG?.links || {};
-  document.querySelectorAll("[data-config-link]").forEach(link => {
-    const value = links[link.dataset.configLink];
-    if (typeof value !== "string" || !value.trim()) return;
-    let url;
-    try { url = new URL(value); } catch { return; }
-    if (url.protocol !== "https:" || url.username || url.password) return;
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", link.textContent.trim() + " (새 탭)");
-  });
-  document.querySelectorAll("[data-service]").forEach(card => {
-    const key = card.dataset.service;
-    const value = links[key];
-    if (typeof value !== "string" || !value.trim()) return;
-    let url;
-    try { url = new URL(value); } catch { return; }
-    if (url.protocol !== "https:" || url.username || url.password) return;
-    const link = document.createElement("a");
-    link.className = "action link";
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", card.querySelector("h3").textContent + " — " + labels[key] + " (새 탭)");
-    link.append(document.createTextNode(labels[key]));
-    const arrow = document.createElement("span");
-    arrow.textContent = "↗";
-    arrow.setAttribute("aria-hidden","true");
-    link.append(arrow);
-    card.querySelector(".action").replaceWith(link);
-  });
+  'use strict';
+  const links=window.CLASS_CONFIG?.links||{};
+  const safeUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
+  for(const a of document.querySelectorAll('a[data-service]')){const url=safeUrl(links[a.dataset.service]);if(url)a.href=url}
+  const registration=document.querySelector('[data-registration]'),registrationUrl=safeUrl(links.registration);
+  if(registration&&registrationUrl){const a=document.createElement('a');a.className=registration.className;a.href=registrationUrl;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='<span class="step" aria-hidden="true">1</span><div><h3>첫 수업 등록</h3><p>등록 폼의 안내를 확인하고 작성해 주세요.</p></div><span class="row-action">등록하기<span class="sr-only"> (새 탭)</span></span>';registration.replaceWith(a);const guide=document.querySelector('[data-registration-guide]');if(guide)guide.textContent='이 페이지 위쪽의 첫 수업 등록에서 연결된 폼을 열어주세요. 작성 전 해당 폼의 개인정보 안내를 확인해 주세요.';}
+  const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#navigation');
+  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+  nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.focus()}});
+  const stage=document.querySelector('#motion'),replay=document.querySelector('#replay'),pause=document.querySelector('#pause'),sound=document.querySelector('#sound');
+  if(!window.MisonyunMotion){stage.textContent='캐릭터 모션을 불러오지 못했습니다.';return}
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),{render,DURATION}=window.MisonyunMotion;
+  let time=reduced.matches?DURATION:0,playing=!reduced.matches,last=null,enabled=false,ctx=null,played=new Set();
+  function draw(){stage.innerHTML=render(time);const svg=stage.querySelector('svg');svg.setAttribute('viewBox','670 150 750 650');svg.setAttribute('width','750');svg.setAttribute('height','650');svg.setAttribute('aria-hidden','true');pause.textContent=playing?'일시정지':time>=DURATION?'재생 완료':'계속 보기';pause.disabled=time>=DURATION;}
+  function tone(freq,duration,volume){if(!enabled||!ctx)return;const now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,now);o.frequency.exponentialRampToValueAtTime(freq*.65,now+duration);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration)}
+  function tick(now){if(last!==null&&playing&&!document.hidden){const before=time;time=Math.min(DURATION,time+Math.min((now-last)/1000,.1));for(const [at,f,d,v] of [[8.2,480,.075,.09],[9.4,980,.35,.055]])if(before<at&&time>=at&&!played.has(at)){tone(f,d,v);played.add(at)}if(time>=DURATION)playing=false;draw()}last=now;requestAnimationFrame(tick)}
+  replay.addEventListener('click',()=>{time=0;played.clear();playing=true;last=null;draw()});pause.addEventListener('click',()=>{playing=!playing;last=null;draw()});
+  sound.addEventListener('click',async()=>{enabled=!enabled;try{if(enabled){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Audio unavailable');ctx=ctx||new Audio();await ctx.resume()}}catch{enabled=false;sound.textContent='소리를 사용할 수 없어요';sound.setAttribute('aria-pressed','false');return}sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'소리 끄기':'소리 켜기'});
+  reduced.addEventListener('change',e=>{if(e.matches){time=DURATION;playing=false;draw()}});
+  window.motionPreviewAt=seconds=>{time=Math.max(0,Math.min(DURATION,seconds));playing=false;draw()};
+  draw();requestAnimationFrame(tick);
 })();
-
